@@ -19,6 +19,14 @@ async def read_sales(session: Session = Depends(get_session)):
   sales = sale_service.get_all_sales(session)
   return sales
 
+@router.get("/{id_sale}", status_code=status.HTTP_200_OK)
+async def read_sale_by_id(id_sale: int, session: Session = Depends(get_session)):
+  sale = sale_service.get_sale(id_sale, session)
+  if not sale:
+      raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Venta no encontrada")
+  
+  return sale
+
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_new_sale(new_sale: SaleWithDetail, session: Session = Depends(get_session))-> SaleResponse:
   sale, sale_details, errors = sale_service.create_sale(new_sale, session)
