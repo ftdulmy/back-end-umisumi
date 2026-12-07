@@ -11,6 +11,7 @@ class SaleCreate(SQLModel):
   date: datetime | None = None
   total_price: float | None = None
   id_food_cart: int
+  client_name: str | None = None
 
 class SaleWithDetail(SaleCreate):
    sale_details: List[SaleDetailInSale]
@@ -20,6 +21,7 @@ class SaleWithDetail(SaleCreate):
         "example": {
           "date": "datetime",
           "id_food_cart": "int",
+          "client_name: str"
           "sale_details": [{
             "quantity": "int",
             "price_at_sale": "float",
@@ -34,12 +36,14 @@ class SaleUpdate(SQLModel):
   date: datetime | None = None
   total_price: float | None = None
   id_food_cart: int | None = None
+  client_name: str | None = None
 
 class SaleResponse(SQLModel):
     id: int
     date: datetime
     total_price: float
     id_food_cart: int
+    client_name: str
     sale_details: List[SaleDetailResponse]
     errors: List[int] = []
 
@@ -48,6 +52,7 @@ class Sale(SQLModel, table=True):
   date: datetime | None = Field(default_factory=datetime.utcnow)
   total_price: float | None = Field(default=0.0)
   id_food_cart: int = Field(foreign_key="foodcart.id")
+  client_name: str | None = Field(default=None)
   food_cart: "FoodCart" = Relationship(back_populates="sales")
 
   sale_details: List["SaleDetail"] = Relationship(back_populates="sale")
