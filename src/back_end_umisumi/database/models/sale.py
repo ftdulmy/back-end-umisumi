@@ -21,7 +21,7 @@ class SaleWithDetail(SaleCreate):
         "example": {
           "date": "datetime",
           "id_food_cart": "int",
-          "client_name: str"
+          "client_name": "str",
           "sale_details": [{
             "quantity": "int",
             "price_at_sale": "float",
