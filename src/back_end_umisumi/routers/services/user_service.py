@@ -16,4 +16,11 @@ class UserService:
   def create_user(self, user_data: UserCreate, session: Session):
     new_user = User.model_validate(user_data)
     return save(session, new_user)
+
+  def login_user(self, username: str, password: str, session: Session):
+    statement = select(User).where(User.username == username)
+    user = session.exec(statement).first()
+    if not user or user.password_hash != password:
+      return None
+    return user
   
