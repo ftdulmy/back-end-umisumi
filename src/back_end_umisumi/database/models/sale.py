@@ -40,10 +40,10 @@ class SaleUpdate(SQLModel):
 
 class SaleResponse(SQLModel):
     id: int
-    date: datetime
-    total_price: float
+    date: datetime | None = None
+    total_price: float | None = None
     id_food_cart: int
-    client_name: str
+    client_name: str | None = None
     sale_details: List[SaleDetailResponse]
     errors: List[int] = []
 
